@@ -3,9 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Vue creating instance</title>
 </head>
 <body>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <div id="app1">
+        <p>{{ text1 }}</p>
+        <p>{{ text2 }}</p>
+        <p>{{ text3 }}</p>
+    </div>
     
+    <div id="app2">
+        <button>{{ btn1 }}</button>
+        <button>{{ btn2 }}</button>
+        <button>{{ btn3 }}</button>
+    </div>
+
+    <div id="app">
+        {{ message }}   
+    </div>
+    
+
+
+    <script type="module">
+        import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+
+
+        
+        const app1 = createApp({
+            data() {
+                return {
+                    text1: "Hello",
+                    text2: "Zdarova",
+                    text3: "Politia",
+                }
+            }
+        }).mount("#app1");
+
+        const app2 = createApp({
+            data() {
+                return {
+                    btn1: "Wojtek",
+                    btn2: "Staszek",
+                    btn3: "Marek",
+                }
+            }
+        }).mount("#app2");
+
+        const app = createApp({
+            data() {
+                return {
+                    message: "Hello!",
+                    count: 0,
+                    counterId: 0
+                }
+            },
+            mounted() {
+                this.count++;
+                this.counterId = setInterval(() => {
+                    this.app.count++;
+                    this..message = 'Hello ${this.app.count}';
+                    this.message = `Hello ${this.count}`; //message do zmiany
+                    
+                }, 1000)
+            },
+            unmounted() {
+                clearInterval(this.counterId)
+            }
+        }).mount("#app");
+
+       
+
+        
+
+    </script>
 </body>
 </html>
